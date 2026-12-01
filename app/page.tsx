@@ -12,8 +12,8 @@ export default function HomePage() {
         <MouseFollowerWrapper />
         <Home />
         <AboutMe />
-        <Projects />
         <Skills />
+        <Projects />
         <Footer />
       </div>
     </main>
