@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Lucas Grasso Ramos — Blockchain & Full-stack Dev. — mountain logo",
+        alt: "Lucas Grasso Ramos — Math Enthusiast | Blockchain & Full-stack Dev. — mountain logo",
       },
     ],
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://lucasgrasso.com.ar/og-favicon.png",
-        alt: "Lucas Grasso Ramos — Blockchain & Full-stack Dev. — mountain logo",
+        alt: "Lucas Grasso Ramos — Math Enthusiast | Blockchain & Full-stack Dev. — mountain logo",
       },
     ],
   },

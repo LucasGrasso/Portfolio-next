@@ -17,7 +17,7 @@ export default function Home() {
 						Lucas Grasso Ramos
 					</h1>
 					<span className={styles.subtitle}>
-						Blockchain & Full-stack Dev.
+						Math Enthusiast | Blockchain & Full-stack Dev.
 					</span>
 					<div className={styles.icons}>
 						<GithubIcon />

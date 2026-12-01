@@ -13,11 +13,11 @@ const projects: Project[] = [
     tags: ["Blockchain", "Solidity", "Polkadot"],
   },
   {
-    title: "GIC",
+    title: "AITNODE",
     description:
-      "A First Order Logic based Progamming language + SLD resolution engine.",
-    url: "https://github.com/LucasGrasso/gic",
-    tags: ["Rust", "Logic Programming", "Interpreters"],
+      "Adaptive Integration Time for Neural ODEs, learning how much computation each input needs.",
+    url: "https://ait.lucasgrasso.com.ar/",
+    tags: ["Machine Learning", "Neural ODEs", "Python"],
   },
   {
     title: "ERC-5516",
@@ -27,11 +27,11 @@ const projects: Project[] = [
     tags: ["Blockchain", "Solidity"],
   },
   {
-    title: "AITNODE",
+    title: "GIC",
     description:
-      "Adaptive Integration Time for Neural ODEs, learning how much computation each input needs.",
-    url: "https://ait.lucasgrasso.com.ar/",
-    tags: ["Machine Learning", "Neural ODEs", "Python"],
+      "A First Order Logic based Progamming language + SLD resolution engine.",
+    url: "https://github.com/LucasGrasso/gic",
+    tags: ["Rust", "Logic Programming", "Interpreters"],
   },
   {
     title: "Zerti",
