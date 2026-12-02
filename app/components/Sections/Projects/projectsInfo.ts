@@ -22,14 +22,14 @@ const projects: Project[] = [
   {
     title: "ERC-5516",
     description:
-      "An interface for non-transferrable, Multi-owned NFTs binding to Ethereum accounts.",
+      "An interface for non-transferable, multi-owned NFTs binding to Ethereum accounts.",
     url: "https://eips.ethereum.org/EIPS/eip-5516",
     tags: ["Blockchain", "Solidity"],
   },
   {
     title: "GIC",
     description:
-      "A First Order Logic based Progamming language + SLD resolution engine.",
+      "A First Order Logic based Programming language + SLD resolution engine.",
     url: "https://github.com/LucasGrasso/gic",
     tags: ["Rust", "Logic Programming", "Interpreters"],
   },
@@ -38,7 +38,7 @@ const projects: Project[] = [
     description:
       "Web3 project whose main objective is to ensure the validity and trust of certifications based on the immutability and transparency of blockchain technology.",
     url: "https://github.com/ZertiApp",
-    tags: ["Blockchain", "Solidity", "Typescript", "React"],
+    tags: ["Blockchain", "Solidity", "TypeScript", "React"],
   },
   {
     title: "GHG Emissions in Argentina",

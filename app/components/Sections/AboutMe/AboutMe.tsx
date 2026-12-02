@@ -9,7 +9,7 @@ export default function AboutMe() {
 				Since I was young,
 				I have been fascinated by natural sciences, math and technology,
 				and nowadays I try to channel that passion through programming. <br />
-				I am  keen on math research, always trying to learn something new, specially in the fields of Machine Learning, probability and statistics.
+				I am keen on math research, always trying to learn something new, especially in the fields of Machine Learning, probability and statistics.
 				I&lsquo;m interested in everything related to Math, ML, AI and Blockchain.
 			</p>
 			<p>

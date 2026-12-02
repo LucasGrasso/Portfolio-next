@@ -32,7 +32,7 @@ export default function Skills() {
 					<div dangerouslySetInnerHTML={{ __html: mathML1 }} className={styles.math} />
 					<div dangerouslySetInnerHTML={{ __html: mathML2 }} className={styles.math} />
 				</div>
-				<span>...If i could.</span>
+				<span>...if I could.</span>
 			</div>
 			<div className={styles.animationOuterWrapper}>
 				<div className={styles.animationWrapper}>
@@ -79,11 +79,11 @@ export default function Skills() {
 			</div>
 			<div className={styles.fluentLanguages}>
 				<h2>
-					But I&lsquo;m the most fluent in:
+					But I&lsquo;m most fluent in:
 				</h2>
 				<ul className={styles.list}>
 					<li>Solidity</li>
-					<li>Typescript</li>
+					<li>TypeScript</li>
 					<li>Rust</li>
 					<li>Python</li>
 				</ul>
