@@ -24,15 +24,13 @@
 }
 
 html,
-body,
-#root {
-  height: 100%;
+body {
   width: 100%;
-  overflow-x: hidden;
 }
 
+/* Only body clips horizontally, so the viewport stays the sole scroll container */
 body {
-  width: 100vw;
+  min-height: 100%;
   margin: 0;
   overflow-x: hidden;
 }
