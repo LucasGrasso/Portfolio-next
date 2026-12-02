@@ -13,7 +13,7 @@ type CursorState = "default" | "text" | "interactive" | "external";
 const GLYPHS: Record<CursorState, string> = {
 	default: '.',
 	text: '|',
-	interactive: '→',
+	interactive: '↑',
 	external: '↗',
 };
 
