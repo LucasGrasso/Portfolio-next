@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import styles from './Projects.module.css';
 import { projects } from './projectsInfo';
 
@@ -21,9 +22,26 @@ export default function Projects() {
 											{project.description}
 										</p>
 									</div>
-									<a href={project.url} target="_blank" rel="noreferrer">
-										{project.url}
-									</a>
+									<ul className={styles.tags}>
+										{project.tags.map(tag => (
+											<li key={tag} className={styles.tag}>{tag}</li>
+										))}
+									</ul>
+									<div className={styles.links}>
+										{project.links.map((link, index) => (
+											<Fragment key={link.label}>
+												{index > 0 && <span aria-hidden="true">·</span>}
+												<a
+													href={link.url}
+													target="_blank"
+													rel="noreferrer"
+													aria-label={`${project.title}: ${link.label}`}
+												>
+													{link.label}
+												</a>
+											</Fragment>
+										))}
+									</div>
 								</div>
 							)
 						})

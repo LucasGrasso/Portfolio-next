@@ -61,9 +61,32 @@
 	overflow: hidden;
 }
 
-.project>a {
-	white-space: nowrap;
-	width: 100%;
-	overflow: hidden;
-	text-overflow: ellipsis;
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	list-style: none;
+}
+
+.tag {
+	font-family: 'Inconsolata', monospace;
+	font-size: 0.85rem;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 5px;
+	padding: 0.1rem 0.5rem;
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+@media (prefers-color-scheme: light) {
+	.tag {
+		border: 1px solid rgba(0, 0, 0, 0.3);
+	}
 }
