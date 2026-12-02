@@ -20,6 +20,20 @@ const projects: Project[] = [
     tags: ["Machine Learning", "Neural ODEs", "Python"],
   },
   {
+    title: "K-Bandits",
+    description:
+      "K-bandits and concentration inequalities, my final project for the Probability Theory course at UBA.",
+    url: "https://kbandits.lucasgrasso.com.ar",
+    tags: ["Machine Learning", "Probability", "Julia"],
+  },
+  {
+    title: "Attention Is All You Need",
+    description:
+      "A simple Julia implementation of the attention mechanism, based on the paper by Vaswani et al. (2017).",
+    url: "https://github.com/LucasGrasso/all-you-need-is-attention",
+    tags: ["Machine Learning", "Attention", "Julia"],
+  },
+  {
     title: "ERC-5516",
     description:
       "An interface for non-transferable, multi-owned NFTs binding to Ethereum accounts.",
@@ -32,20 +46,6 @@ const projects: Project[] = [
       "A First Order Logic based Programming language + SLD resolution engine.",
     url: "https://github.com/LucasGrasso/gic",
     tags: ["Rust", "Logic Programming", "Interpreters"],
-  },
-  {
-    title: "Zerti",
-    description:
-      "Web3 project whose main objective is to ensure the validity and trust of certifications based on the immutability and transparency of blockchain technology.",
-    url: "https://github.com/ZertiApp",
-    tags: ["Blockchain", "Solidity", "TypeScript", "React"],
-  },
-  {
-    title: "GHG Emissions in Argentina",
-    description:
-      'My entry for the "Contar con Datos 2022" data visualization contest. It analyzes and visualizes greenhouse gas emissions in Argentina from agriculture and livestock.',
-    url: "https://github.com/LucasGrasso/ContarConDatos2022-GEI_Argentina",
-    tags: ["Data", "Python"],
   },
 ];
 
