@@ -13,7 +13,7 @@ type CursorState = "default" | "text" | "interactive" | "external";
 const GLYPHS: Record<CursorState, string> = {
 	default: '.',
 	text: '|',
-	interactive: '↑',
+	interactive: '☝️',
 	external: '↗',
 };
 
@@ -87,6 +87,7 @@ const MouseFollower = () => {
 			const isInteractive = state === "interactive" || state === "external";
 
 			glyph.classList.toggle(styles.interactive, isInteractive);
+			glyph.classList.toggle(styles.pointing, state === "interactive");
 			glyph.classList.toggle(styles.text, state === "text");
 			ring.classList.toggle(styles.ringInteractive, isInteractive);
 			ring.classList.toggle(styles.ringText, state === "text");
