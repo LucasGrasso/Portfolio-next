@@ -5,6 +5,8 @@ export const mainHueOfCategory = (category: string): string => {
     return "360";
   } else if (category === "Blockchain") {
     return "274";
+  } else if (category === "ML") {
+    return "35";
   } else {
     return "120";
   }
@@ -17,6 +19,8 @@ export const mainColourOfCategory = (category: string): string => {
     return "hsla(360, 52%, 50%, 0.45)";
   } else if (category === "Blockchain") {
     return "hsla(274, 63%, 50%, 0.45)";
+  } else if (category === "ML") {
+    return "hsla(35, 85%, 50%, 0.45)";
   } else {
     return "hsla(120, 72%, 45%, 0.45)";
   }
