@@ -13,7 +13,7 @@
 	mix-blend-mode: difference;
 	z-index: 10000;
 	opacity: 0;
-	transition: scale 160ms ease-out, opacity 160ms ease-out, background-color 160ms ease-out;
+	transition: scale 200ms ease-out, border-width 200ms ease-out, opacity 160ms ease-out, background-color 160ms ease-out;
 	will-change: translate;
 }
 
@@ -38,8 +38,22 @@
 	will-change: translate;
 }
 
+/* The hand hangs below the pointer, its index finger on the spot, and bobs vertically */
 .interactive {
 	font-size: 1.7rem;
+	/* The index finger sits right of the emoji's center */
+	transform: translate(-65%, 0);
+	animation: hover 600ms ease-in-out infinite alternate;
+}
+
+@keyframes hover {
+	from {
+		transform: translate(-65%, 0);
+	}
+
+	to {
+		transform: translate(-65%, 7px);
+	}
 }
 
 .text {
@@ -67,24 +81,10 @@
 	opacity: 1;
 }
 
-/* The hand hangs below the pointer, so its fingertip marks the spot, and bobs vertically */
-.pointing {
-	transform: translate(-50%, 0);
-	animation: hover 600ms ease-in-out infinite alternate;
-}
-
-@keyframes hover {
-	from {
-		transform: translate(-50%, 0);
-	}
-
-	to {
-		transform: translate(-50%, 7px);
-	}
-}
-
+/* Shrinks around the fingertip; the thicker border makes up for the scaling */
 .ringInteractive {
-	scale: 1.35;
+	scale: 0.45;
+	border-width: 4px;
 	background-color: rgba(255, 255, 255, 0.15);
 }
 
@@ -96,6 +96,10 @@
 	scale: 0.75;
 }
 
+.ringInteractive.ringPressed {
+	scale: 0.3;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.cursorRing,
 	.cursorGlyph {
@@ -103,7 +107,7 @@
 	}
 
 	.charSwap,
-	.pointing {
+	.interactive {
 		animation: none;
 	}
 }

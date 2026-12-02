@@ -8,20 +8,17 @@ const TEXT_SELECTOR = 'input, textarea, [contenteditable="true"], [contenteditab
 const RING_EASING = 0.14;
 const FRAME_MS = 1000 / 60;
 
-type CursorState = "default" | "text" | "interactive" | "external";
+type CursorState = "default" | "text" | "interactive";
 
 const GLYPHS: Record<CursorState, string> = {
 	default: '.',
 	text: '|',
 	interactive: '☝️',
-	external: '↗',
 };
 
 const getCursorState = (target: Element | null): CursorState => {
-	const interactive = target?.closest(INTERACTIVE_SELECTOR);
-
-	if (interactive) {
-		return interactive.matches('a[target="_blank"]') ? "external" : "interactive";
+	if (target?.closest(INTERACTIVE_SELECTOR)) {
+		return "interactive";
 	}
 
 	return target?.closest(TEXT_SELECTOR) ? "text" : "default";
@@ -84,10 +81,9 @@ const MouseFollower = () => {
 
 		const applyState = (target: Element | null) => {
 			const state = getCursorState(target);
-			const isInteractive = state === "interactive" || state === "external";
+			const isInteractive = state === "interactive";
 
 			glyph.classList.toggle(styles.interactive, isInteractive);
-			glyph.classList.toggle(styles.pointing, state === "interactive");
 			glyph.classList.toggle(styles.text, state === "text");
 			ring.classList.toggle(styles.ringInteractive, isInteractive);
 			ring.classList.toggle(styles.ringText, state === "text");
