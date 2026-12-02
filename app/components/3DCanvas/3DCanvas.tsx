@@ -14,7 +14,23 @@ export default function TDCanvas() {
 	const [defaultTarget, setDefaultTarget] = useState(new Vector3(0, 0, 0));
 	const [color,] = useState("FFFFFFF");
 
+	const [isOnScreen, setIsOnScreen] = useState(true);
+
 	const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+	const wrapperRef = useRef<HTMLDivElement | null>(null);
+
+	// Stop rendering the ASCII scene while the hero is scrolled out of view
+	useEffect(() => {
+		const wrapper = wrapperRef.current;
+		if (!wrapper) return;
+
+		const observer = new IntersectionObserver(([entry]) => {
+			setIsOnScreen(entry.isIntersecting);
+		});
+		observer.observe(wrapper);
+
+		return () => observer.disconnect();
+	}, [isWebGLSupported]);
 
 	useEffect(() => {
 		const canvas = document.createElement("canvas");
@@ -57,8 +73,8 @@ export default function TDCanvas() {
 			{
 				isWebGLSupported
 					? (
-						<div className={styles.canvasWrapper}>
-							<Canvas className={styles.canvas}>
+						<div className={styles.canvasWrapper} ref={wrapperRef}>
+							<Canvas className={styles.canvas} frameloop={isOnScreen ? "always" : "never"}>
 								<color attach="background" args={['black']} />
 								<spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
 								<pointLight position={[-10, -10, -10]} />
