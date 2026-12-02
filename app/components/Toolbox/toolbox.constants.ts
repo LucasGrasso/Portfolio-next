@@ -1,4 +1,4 @@
-type Category = "BackEnd" | "FrontEnd" | "Blockchain" | "Python" | "ML";
+type Category = "BackEnd" | "FrontEnd" | "ML" | "Blockchain" | "Python";
 type ToolboxItem = {
   name: string;
   category: Category;
@@ -72,6 +72,22 @@ const toolboxItems: ToolboxItem[] = [
   {
     name: "UI Design",
     category: "FrontEnd",
+  },
+  {
+    name: "JAX",
+    category: "ML",
+  },
+  {
+    name: "Equinox",
+    category: "ML",
+  },
+  {
+    name: "Diffrax",
+    category: "ML",
+  },
+  {
+    name: "Julia",
+    category: "ML",
   },
   {
     name: "Solidity",
@@ -148,22 +164,6 @@ const toolboxItems: ToolboxItem[] = [
   {
     name: "Selenium",
     category: "Python",
-  },
-  {
-    name: "JAX",
-    category: "ML",
-  },
-  {
-    name: "Equinox",
-    category: "ML",
-  },
-  {
-    name: "Diffrax",
-    category: "ML",
-  },
-  {
-    name: "Julia",
-    category: "ML",
   },
 ];
 
