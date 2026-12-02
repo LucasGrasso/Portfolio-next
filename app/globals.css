@@ -11,6 +11,7 @@
   line-height: 1.5;
   font-weight: 400;
   --cursor-contrast-bg: #000000;
+  --cursor-fg: rgba(255, 255, 255, 0.95);
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
@@ -35,11 +36,9 @@ body {
   overflow-x: hidden;
 }
 
-@media (min-width: 769px) {
-  .custom-cursor-active,
-  .custom-cursor-active * {
-    cursor: none !important;
-  }
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
 }
 
 .App {
@@ -109,6 +108,7 @@ button:focus-visible {
     color: black;
     background-color: #ededed;
     --cursor-contrast-bg: #ededed;
+    --cursor-fg: rgba(0, 0, 0, 0.9);
   }
 
   a:hover {

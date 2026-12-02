@@ -4,14 +4,20 @@ import { useEffect, useState } from "react";
 import MouseFollower from "./MouseFollower";
 
 export default function MouseFollowerWrapper() {
-	const [isNotMobile, setIsNotMobile] = useState(true);
+	const [hasMouse, setHasMouse] = useState(false);
 
 	useEffect(() => {
-		setIsNotMobile(window.innerWidth > 768);
+		const query = window.matchMedia('(hover: hover) and (pointer: fine)');
+		const update = () => setHasMouse(query.matches);
+
+		update();
+		query.addEventListener('change', update);
+
+		return () => query.removeEventListener('change', update);
 	}, []);
 
 	useEffect(() => {
-		if (!isNotMobile) {
+		if (!hasMouse) {
 			return;
 		}
 
@@ -20,11 +26,11 @@ export default function MouseFollowerWrapper() {
 		return () => {
 			document.body.classList.remove('custom-cursor-active');
 		};
-	}, [isNotMobile]);
+	}, [hasMouse]);
 
 	return (
 		<>
-			{isNotMobile && <MouseFollower />}
+			{hasMouse && <MouseFollower />}
 		</>
 	)
 }

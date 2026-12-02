@@ -1,107 +1,150 @@
 import { useEffect, useRef } from "react";
 import styles from './MouseFollower.module.css';
 
+const INTERACTIVE_SELECTOR = 'a, button, [role="button"], input, textarea, select, label, [data-cursor="interactive"]';
+const TEXT_SELECTOR = 'input, textarea, [contenteditable="true"], [contenteditable="plaintext-only"], p, span, h1, h2, h3, h4, h5, h6, li, td, th, small, strong, em, figcaption, blockquote, code, pre';
+
+// Fraction of the remaining distance the ring covers in one 60Hz frame
+const RING_EASING = 0.14;
+const FRAME_MS = 1000 / 60;
+
+type CursorState = "default" | "text" | "interactive" | "external";
+
+const GLYPHS: Record<CursorState, string> = {
+	default: '.',
+	text: '|',
+	interactive: '→',
+	external: '↗',
+};
+
+const getCursorState = (target: Element | null): CursorState => {
+	const interactive = target?.closest(INTERACTIVE_SELECTOR);
+
+	if (interactive) {
+		return interactive.matches('a[target="_blank"]') ? "external" : "interactive";
+	}
+
+	return target?.closest(TEXT_SELECTOR) ? "text" : "default";
+};
+
 const MouseFollower = () => {
 	const ringRef = useRef<HTMLDivElement | null>(null);
 	const glyphRef = useRef<HTMLDivElement | null>(null);
 
 	useEffect(() => {
-		let targetX = window.innerWidth / 2;
-		let targetY = window.innerHeight / 2;
-		let ringX = targetX;
-		let ringY = targetY;
+		const ring = ringRef.current;
+		const glyph = glyphRef.current;
+		if (!ring || !glyph) return;
+
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+		let targetX = 0;
+		let targetY = 0;
+		let ringX = 0;
+		let ringY = 0;
+		let isVisible = false;
 		let frameId = 0;
+		let lastFrameTime = 0;
 		let swapTimeout = 0;
-		const interactiveSelector = 'a, button, [role="button"], input, textarea, select, label, [data-cursor="interactive"]';
-		const textSelector = 'input, textarea, [contenteditable="true"], [contenteditable="plaintext-only"], p, span, h1, h2, h3, h4, h5, h6, li, td, th, small, strong, em, label, figcaption, blockquote, code, pre';
 
-		const isInteractiveTarget = (target: EventTarget | null) => {
-			let element = target as HTMLElement | null;
-
-			while (element && element !== document.body) {
-				if (element.matches(interactiveSelector)) {
-					return true;
-				}
-
-				if (window.getComputedStyle(element).cursor === 'pointer') {
-					return true;
-				}
-
-				element = element.parentElement;
-			}
-
-			return false;
+		const moveTo = (element: HTMLElement, x: number, y: number) => {
+			element.style.translate = `${x}px ${y}px`;
 		};
 
-		const isTextTarget = (target: EventTarget | null) => {
-			let element = target as HTMLElement | null;
-
-			while (element && element !== document.body) {
-				if (element.matches(interactiveSelector)) {
-					return false;
-				}
-
-				if (element.matches(textSelector)) {
-					return true;
-				}
-
-				if (window.getComputedStyle(element).cursor === 'text') {
-					return true;
-				}
-
-				element = element.parentElement;
-			}
-
-			return false;
+		const setVisible = (visible: boolean) => {
+			isVisible = visible;
+			ring.classList.toggle(styles.visible, visible);
+			glyph.classList.toggle(styles.visible, visible);
 		};
 
-		const updateCursor = (e: MouseEvent) => {
-			targetX = e.clientX;
-			targetY = e.clientY;
+		// Runs only while the ring is catching up with the pointer
+		const animateRing = (time: number) => {
+			const elapsed = lastFrameTime ? time - lastFrameTime : FRAME_MS;
+			lastFrameTime = time;
 
-			if (!glyphRef.current) {
-				return;
+			const alpha = reducedMotion.matches ? 1 : 1 - Math.pow(1 - RING_EASING, elapsed / FRAME_MS);
+			ringX += (targetX - ringX) * alpha;
+			ringY += (targetY - ringY) * alpha;
+
+			const settled = Math.abs(targetX - ringX) < 0.1 && Math.abs(targetY - ringY) < 0.1;
+			if (settled) {
+				ringX = targetX;
+				ringY = targetY;
 			}
 
-			glyphRef.current.style.left = `${targetX}px`;
-			glyphRef.current.style.top = `${targetY}px`;
+			moveTo(ring, ringX, ringY);
 
-			const isInteractive = isInteractiveTarget(e.target);
-			const isText = isTextTarget(e.target);
-			const nextChar = isInteractive ? 'x' : isText ? '|' : '.';
+			if (settled) {
+				frameId = 0;
+				lastFrameTime = 0;
+			} else {
+				frameId = window.requestAnimationFrame(animateRing);
+			}
+		};
 
-			glyphRef.current.classList.toggle(styles.interactive, isInteractive);
-			glyphRef.current.classList.toggle(styles.text, isText && !isInteractive);
+		const applyState = (target: Element | null) => {
+			const state = getCursorState(target);
+			const isInteractive = state === "interactive" || state === "external";
 
-			if (glyphRef.current.textContent !== nextChar) {
-				glyphRef.current.textContent = nextChar;
-				glyphRef.current.classList.add(styles.charSwap);
+			glyph.classList.toggle(styles.interactive, isInteractive);
+			glyph.classList.toggle(styles.text, state === "text");
+			ring.classList.toggle(styles.ringInteractive, isInteractive);
+			ring.classList.toggle(styles.ringText, state === "text");
+
+			if (glyph.textContent !== GLYPHS[state]) {
+				glyph.textContent = GLYPHS[state];
+				glyph.classList.add(styles.charSwap);
 				window.clearTimeout(swapTimeout);
 				swapTimeout = window.setTimeout(() => {
-					glyphRef.current?.classList.remove(styles.charSwap);
+					glyph.classList.remove(styles.charSwap);
 				}, 140);
 			}
 		};
 
-		const animateRing = () => {
-			if (ringRef.current) {
-				ringX += (targetX - ringX) * 0.14;
-				ringY += (targetY - ringY) * 0.14;
+		const handleMove = (e: MouseEvent) => {
+			targetX = e.clientX;
+			targetY = e.clientY;
 
-				ringRef.current.style.left = `${ringX}px`;
-				ringRef.current.style.top = `${ringY}px`;
+			if (!isVisible) {
+				ringX = targetX;
+				ringY = targetY;
+				moveTo(ring, ringX, ringY);
+				setVisible(true);
 			}
 
-			frameId = window.requestAnimationFrame(animateRing);
+			moveTo(glyph, targetX, targetY);
+			applyState(e.target as Element);
+
+			if (!frameId) {
+				frameId = window.requestAnimationFrame(animateRing);
+			}
 		};
 
-		document.body.addEventListener("mousemove", updateCursor, {
-			passive: true
-		});
-		animateRing();
+		// The content under a still pointer changes while scrolling
+		const handleScroll = () => {
+			if (isVisible) {
+				applyState(document.elementFromPoint(targetX, targetY));
+			}
+		};
+
+		const handleLeave = () => setVisible(false);
+		const handleDown = () => ring.classList.add(styles.ringPressed);
+		const handleUp = () => ring.classList.remove(styles.ringPressed);
+
+		window.addEventListener("mousemove", handleMove, { passive: true });
+		window.addEventListener("scroll", handleScroll, { passive: true, capture: true });
+		window.addEventListener("mousedown", handleDown);
+		window.addEventListener("mouseup", handleUp);
+		window.addEventListener("blur", handleUp);
+		document.documentElement.addEventListener("mouseleave", handleLeave);
 
 		return () => {
-			document.body.removeEventListener("mousemove", updateCursor);
+			window.removeEventListener("mousemove", handleMove);
+			window.removeEventListener("scroll", handleScroll, { capture: true });
+			window.removeEventListener("mousedown", handleDown);
+			window.removeEventListener("mouseup", handleUp);
+			window.removeEventListener("blur", handleUp);
+			document.documentElement.removeEventListener("mouseleave", handleLeave);
 			window.cancelAnimationFrame(frameId);
 			window.clearTimeout(swapTimeout);
 		};
@@ -109,8 +152,8 @@ const MouseFollower = () => {
 
 	return (
 		<>
-			<div ref={ringRef} className={styles.cursorRing}></div>
-			<div ref={glyphRef} className={styles.cursorGlyph}>.</div>
+			<div ref={ringRef} className={styles.cursorRing} aria-hidden="true"></div>
+			<div ref={glyphRef} className={styles.cursorGlyph} aria-hidden="true">.</div>
 		</>
 	);
 };

@@ -1,37 +1,41 @@
 .cursorRing {
 	position: fixed;
-	border-radius: 50%;
-	transform: translate(-50%, -50%);
-	pointer-events: none;
-	left: -100px;
-	top: 50%;
-	mix-blend-mode: difference;
-	background-color: transparent;
-	z-index: 10000;
-	border: 2px solid rgba(255, 255, 255, 0.5);
+	left: 0;
+	top: 0;
 	height: 40px;
 	width: 40px;
-	will-change: left, top;
+	/* Centered with a margin so that scaling keeps the ring on the pointer */
+	margin: -20px 0 0 -20px;
+	border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, 0.5);
+	background-color: transparent;
+	pointer-events: none;
+	mix-blend-mode: difference;
+	z-index: 10000;
+	opacity: 0;
+	transition: scale 160ms ease-out, opacity 160ms ease-out, background-color 160ms ease-out;
+	will-change: translate;
 }
 
 .cursorGlyph {
 	position: fixed;
 	transform: translate(-50%, -50%);
 	pointer-events: none;
-	left: -100px;
-	top: 50%;
+	left: 0;
+	top: 0;
+	opacity: 0;
 	z-index: 10002;
 	font-family: 'Fira Code', monospace;
 	font-size: 2rem;
 	line-height: 1;
-	color: rgba(255, 255, 255, 0.95);
+	color: var(--cursor-fg);
 	text-shadow:
 		-1px 0 var(--cursor-contrast-bg),
 		1px 0 var(--cursor-contrast-bg),
 		0 -1px var(--cursor-contrast-bg),
 		0 1px var(--cursor-contrast-bg);
 	transition: font-size 140ms ease-out;
-	will-change: left, top;
+	will-change: translate;
 }
 
 .interactive {
@@ -56,5 +60,33 @@
 
 	100% {
 		opacity: 1;
+	}
+}
+
+.visible {
+	opacity: 1;
+}
+
+.ringInteractive {
+	scale: 1.35;
+	background-color: rgba(255, 255, 255, 0.15);
+}
+
+.ringText.visible {
+	opacity: 0.25;
+}
+
+.ringPressed {
+	scale: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cursorRing,
+	.cursorGlyph {
+		transition: none;
+	}
+
+	.charSwap {
+		animation: none;
 	}
 }
