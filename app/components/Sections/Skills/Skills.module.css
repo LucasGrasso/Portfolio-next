@@ -51,7 +51,7 @@
 .skillsWrapper {
 	display: flex;
 	flex-direction: row;
-	animation: swipe 25s linear infinite backwards;
+	animation: swipe 30s linear infinite backwards;
 	overflow: hidden;
 	width: fit-content;
 	white-space: nowrap;

@@ -5,6 +5,21 @@ const languages: Record<string, string>[] = [
     language: "python",
   },
   {
+    name: "Julia",
+    text: 'println("Hello world!")',
+    language: "julia",
+  },
+  {
+    name: "JAX",
+    text: 'jax.debug.print("Hello world!")',
+    language: "python",
+  },
+  {
+    name: "R",
+    text: 'print("Hello world!")',
+    language: "r",
+  },
+  {
     name: "TypeScript",
     text: "console.log('Hello world!')",
     language: "typescript",
